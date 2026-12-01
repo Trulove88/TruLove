@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-Star Review & Website Redirect</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            max-width: 400px;
+            width: 90%;
+        }
+        .stars {
+            font-size: 36px;
+            color: #fbbc04;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+        h2 {
+            color: #1f1f1f;
+            font-size: 22px;
+            margin: 0 0 12px;
+        }
+        p {
+            color: #5f6368;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+        .clicker-btn {
+            background-color: #1a73e8;
+            color: #ffffff;
+            border: none;
+            padding: 15px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+        }
+        .clicker-btn:hover {
+            background-color: #1557b0;
+            transform: translateY(-2px);
+        }
+        .status-msg {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #0f9d58;
+            font-weight: 600;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="stars">★★★★★</div>
+    <h2>আমাদের 5-Star রিভিউ দিন</h2>
+    <p>নিচের বাটনে ক্লিক করে Google-এ আপনার মূল্যবান মতামত দিন। রিভিউ দেওয়া হয়ে গেলে আপনাকে সরাসরি আমাদের ওয়েবসাইটে নিয়ে যাওয়া হবে।</p>
+    
+    <button class="clicker-btn" onclick="triggerReview()">এখানে ক্লিক করে রিভিউ দিন</button>
+    <div id="status" class="status-msg">Google Review পেজ খোলা হয়েছে... রিভিউ দিয়ে ফিরে এলেই ওয়েবসাইট ওপেন হবে!</div>
+</div>
+
+<script>
+    // ১. নিচে আপনার Google Business Profile-এর ডিরেক্ট রিভিউ লিংক বসান
+    const googleReviewLink = "https://g.page/r/CTathPLqB4q7EAE/review";
+
+    // ২. নিচে আপনার ওয়েবসাইটের লিংক বসান
+    const websiteLink = "https://canva.link/g7vl29b1dvp0jqn";
+
+    let isReviewStarted = false;
+
+    function triggerReview() {
+        isReviewStarted = true;
+        document.getElementById('status').style.display = 'block';
+        
+        // নতুন ট্যাবে Google Review পেজ ওপেন করবে
+        window.open(googleReviewLink, '_blank');
+    }
+
+    // কাস্টমার রিভিউ দিয়ে এই ট্যাবে ফিরে আসলেই অটোমেটিক ওয়েবসাইটে রিডাইরেক্ট হবে
+    document.addEventListener("visibilitychange", function() {
+        if (!document.hidden && isReviewStarted) {
+            window.location.href = websiteLink;
+        }
+    });
+
+    // মোবাইল ব্রাউজারে ব্যাক বাটন চাপলেও যেন কাজ করে তার জন্য ফলব্যাক
+    window.addEventListener("focus", function() {
+        if (isReviewStarted) {
+            setTimeout(() => {
+                window.location.href = websiteLink;
+            }, 800);
+        }
+    });
+</script>
+
+</body>
+</html>
